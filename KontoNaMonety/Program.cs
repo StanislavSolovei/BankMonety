@@ -6,66 +6,140 @@ namespace KontoNaMonety
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello World");
+            Console.Clear();
 
-            Console.WriteLine("Wprowadz nowego wlasciciela: ");
+            // TYTUŁ
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("============================================");
+            Console.WriteLine("           BANK GROSZ DO GROSZA");
+            Console.WriteLine("============================================");
+            Console.ResetColor();
 
-            string wlasciciel = Console.ReadLine();
+            Console.WriteLine();
+
+            // TWORZENIE KONTA
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("========== TWORZENIE KONTA ==========");
+            Console.ResetColor();
+
+            string wlasciciel = "Stanislav";
 
             KontoBankowe pusteKonto = new KontoBankowe(wlasciciel, 0);
+            Bankomat bankomat = new Bankomat();
 
-            while (true)
-            {
-                Console.WriteLine("Wybierz operacje: 1 - Wplata || 2 - Wyświetl informacje || 3 - Wyświetl historię || 4 - Wlożyć wielu monet");
+            Console.WriteLine();
 
-                int operacja = int.Parse(Console.ReadLine());
+            // WPŁATY
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("========== WPŁATY ==========");
+            Console.ResetColor();
 
-                if(operacja != 1 && operacja != 2 && operacja != 3 && operacja != 4)
-                {
-                    Console.WriteLine("Nie istnieje takiej operacji!");
-                }
+            Console.WriteLine("Wplata pojedynczej monety:");
+            pusteKonto.Wplata(5);
 
-                switch (operacja)
-                {
-                    case 1:
-                        {
+            Console.WriteLine();
+            Console.WriteLine("Wplata wielu monet:");
+            pusteKonto.WplataWiele("2, 1, 0.50, 0.20");
 
-                            Console.WriteLine("Wprowadz kwote do wplacenia: ");
+            Console.WriteLine();
 
-                            string moneta = Console.ReadLine();
+            // INFORMACJE O KONCIE
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("========== INFORMACJE O KONCIE ==========");
+            Console.ResetColor();
 
-                            moneta = moneta.Replace(",", ".");
+            pusteKonto.WyswietliInformacje();
 
-                            decimal.TryParse(moneta, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal kwota);
+            Console.WriteLine();
 
-                            pusteKonto.Wplata(kwota);
+            // HISTORIA
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("========== HISTORIA OPERACJI ==========");
+            Console.ResetColor();
 
-                            break;
-                        }
-                    case 2:
-                        {
-                            pusteKonto.WyswietliInformacje();
+            pusteKonto.WyswietlHistorie();
 
-                            break;
-                        }
-                    case 3:
-                        {
-                            pusteKonto.WyswietlHistorie();
+            Console.WriteLine();
 
-                            break;
-                        }
-                    case 4:
-                        {
-                            Console.WriteLine("Wprowadz monety oddzielone przecinkiem: ");
+            // ŁADOWANIE BANKOMATU
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("========== ŁADOWANIE BANKOMATU ==========");
+            Console.ResetColor();
 
-                            string input = Console.ReadLine();
+            bankomat.ZaladujMonety(5, 2);
+            bankomat.ZaladujMonety(2, 3);
+            bankomat.ZaladujMonety(1, 5);
 
-                            pusteKonto.WplataWiele(input);
+            Console.WriteLine();
 
-                            break;
-                        }
-                }
-            }
+            // STAN BANKOMATU
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("========== STAN BANKOMATU ==========");
+            Console.ResetColor();
+
+            bankomat.WyswietlStanBankomatu();
+
+            Console.WriteLine();
+
+            // UDANA WYPŁATA
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("========== UDANA WYPŁATA ==========");
+            Console.ResetColor();
+
+            bankomat.Wyplac(pusteKonto, 7);
+
+            Console.WriteLine();
+
+            // NIEUDANA WYPŁATA - BRAK ŚRODKÓW
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("========== BRAK ŚRODKÓW ==========");
+            Console.ResetColor();
+
+            bankomat.Wyplac(pusteKonto, 5);
+
+            Console.WriteLine();
+
+            // WPŁATA DODATKOWYCH ŚRODKÓW
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("========== DODATKOWA WPŁATA ==========");
+            Console.ResetColor();
+
+            pusteKonto.Wplata(5);
+
+            Console.WriteLine();
+
+            // NIEUDANA WYPŁATA - BRAK NOMINAŁÓW
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("========== BRAK ODPOWIEDNICH MONET ==========");
+            Console.ResetColor();
+
+            bankomat.Wyplac(pusteKonto, 0.30m);
+
+            Console.WriteLine();
+
+            // KOŃCOWY STAN KONTA
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("========== KOŃCOWY STAN KONTA ==========");
+            Console.ResetColor();
+
+            pusteKonto.WyswietliInformacje();
+
+            Console.WriteLine();
+
+            // KOŃCOWY STAN BANKOMATU
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("========== KOŃCOWY STAN BANKOMATU ==========");
+            Console.ResetColor();
+
+            bankomat.WyswietlStanBankomatu();
+
+            Console.WriteLine();
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("============================================");
+            Console.WriteLine("       DZIĘKUJEMY ZA SKORZYSTANIE Z BANKU!");
+            Console.WriteLine("============================================");
+            Console.ResetColor();
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
+using System.Globalization;
 using System.Text;
 
 namespace KontoNaMonety
@@ -14,8 +15,6 @@ namespace KontoNaMonety
         private string _nrKonta;
 
         List<Operacja> historia = new List<Operacja>();
-
-        decimal[] nominaly = { 5m, 2m, 1m, 0.50m, 0.20m, 0.10m };
 
         int[] iloscMonet;
 
@@ -46,7 +45,7 @@ namespace KontoNaMonety
         {
             _wlasciel = nowyWlasciciel;
 
-            iloscMonet = new int[nominaly.Length];
+            iloscMonet = new int[Nominaly.ListaNominalow.Length];
 
             if(startoweSaldo < 0)
             {
@@ -56,8 +55,6 @@ namespace KontoNaMonety
             {
                  _saldo = startoweSaldo;
             }
-
-            Random rand = new Random();
 
             _nrKonta = GeneratorLiczb(10);
 
@@ -72,7 +69,7 @@ namespace KontoNaMonety
 
             for(int i = 0; i < dlugosc; i++)
             {
-                int num = rand.Next(0, 11);
+                int num = rand.Next(0, 9);
 
                 numer += num;
             }
@@ -90,9 +87,9 @@ namespace KontoNaMonety
                 return;
             }
             
-            for (int i = 0; i < nominaly.Length; i++)
+            for (int i = 0; i < Nominaly.ListaNominalow.Length; i++)
             {
-                if(kwota == nominaly[i])
+                if(kwota == Nominaly.ListaNominalow[i])
                 {
                     if (iloscMonet[i] < maxMonet[i]) 
                     {
@@ -105,7 +102,7 @@ namespace KontoNaMonety
                     } else
                     {
                         _iloscZwroconych++;
-                        Console.WriteLine($"Nie można wrzucić więcej monet o tym nominale: {nominaly[i]} PLN");
+                        Console.WriteLine($"Nie można wrzucić więcej monet o tym nominale: {Nominaly.ListaNominalow[i]} PLN");
                         historia.Add(new Operacja { Kwota = kwota, Przyjeta = false });
                         return;
                     }
@@ -124,7 +121,7 @@ namespace KontoNaMonety
 
             foreach (string moneta in monety)
             {
-                if (decimal.TryParse(moneta.Trim(), out decimal kwota))
+                if (decimal.TryParse(moneta.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, out decimal kwota))
                 {
                     Wplata(kwota);
                 } else
@@ -135,15 +132,34 @@ namespace KontoNaMonety
                 }
             }
         }
+        public bool Wyplac(decimal kwota)
+        {
+
+            if (kwota <= 0)
+            {
+                Console.WriteLine("Nie można wypłacić kwoty ujemnej lub równej 0!");
+                return false;
+            }
+            else if (kwota > _saldo)
+            {
+                Console.WriteLine("Nie wystarcza środków na koncie!");
+                return false;
+            } else
+            {
+                _saldo -= kwota;
+                Console.WriteLine($"Wypłacono: {kwota} PLN. Aktualne saldo: {_saldo} PLN");
+                return true;
+            }
+        }
         public void WyswietliInformacje()
         {
             Console.WriteLine($"Właścieciel: {_wlasciel}");
             Console.WriteLine($"Stan konta: {_saldo} PLN");
             Console.WriteLine($"Wrzucono monet: {_iloscWrzuconych}");
             Console.WriteLine($"Zwrócono monet: {_iloscZwroconych}");
-            for (int i = 0; i < nominaly.Length; i++)
+            for (int i = 0; i < Nominaly.ListaNominalow.Length; i++)
             {
-                Console.WriteLine($"Monet o nominale {nominaly[i]} PLN: {iloscMonet[i]}");
+                Console.WriteLine($"Monet o nominale {Nominaly.ListaNominalow[i]} PLN: {iloscMonet[i]}");
             }
         }
         public void WyswietlHistorie()
