@@ -25,6 +25,7 @@ namespace KontoNaMonety
             string wlasciciel = "Stanislav";
 
             KontoBankowe pusteKonto = new KontoBankowe(wlasciciel, 0);
+            KontoBankowe drugieKonto = new KontoBankowe("Test", 0);
             Bankomat bankomat = new Bankomat();
 
             Console.WriteLine();
@@ -49,6 +50,8 @@ namespace KontoNaMonety
             Console.ResetColor();
 
             pusteKonto.WyswietliInformacje();
+            Console.WriteLine("========= INFORMACJE O DRUGIM KONCIE ==========");
+            drugieKonto.WyswietliInformacje();
 
             Console.WriteLine();
 
@@ -123,6 +126,12 @@ namespace KontoNaMonety
             Console.ResetColor();
 
             pusteKonto.WyswietliInformacje();
+            Console.WriteLine($"Suma wpłat: {pusteKonto.ObliczSumeWplat()} PLN");
+            Console.WriteLine($"Najwieksza wplata: {pusteKonto.ZnajdzNajwiekszaWplate()} PLN");
+            // Metody dla drugiego konta + potwierdzienie że pracują poprawnie dwa nowe metoda Suma wpłat i Największa wpłata
+            Console.WriteLine("========= DRUGIE KONTO =========");
+            Console.WriteLine($"Suma wpłat: {drugieKonto.ObliczSumeWplat()} PLN");
+            Console.WriteLine($"Najwieksza wplata: {drugieKonto.ZnajdzNajwiekszaWplate()} PLN");
 
             Console.WriteLine();
 
@@ -135,6 +144,12 @@ namespace KontoNaMonety
 
             Console.WriteLine();
 
+            // KOŃCOWA HISTORIA WPŁAT
+            Console.WriteLine("========== KOŃCOWA HISTORIA WPŁAT ==========");
+            pusteKonto.WyswietlHistorie();
+
+            Console.WriteLine();
+
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("============================================");
             Console.WriteLine("       DZIĘKUJEMY ZA SKORZYSTANIE Z BANKU!");
@@ -143,3 +158,15 @@ namespace KontoNaMonety
         }
     }
 }
+
+
+// Konto bankowe i bankomat mają oddzielne salda.
+// Saldo konta należy do konkretnego użytkownika,
+// natomiast monety w bankomacie tworzą wspólny zasób,
+// z którego mogą korzystać wszyscy użytkownicy.
+// Saldo konta może być niższe niż suma wpłat,
+// ponieważ wypłaty zmniejszają saldo,
+// ale nie zmieniają historii dokonanych wpłat.
+// Wypłata jest możliwa tylko wtedy, gdy użytkownik
+// ma wystarczające środki na koncie, a bankomat
+// posiada wystarczającą ilość odpowiednich monet.

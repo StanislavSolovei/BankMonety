@@ -77,14 +77,14 @@ namespace KontoNaMonety
             return numer;
         }
 
-        public void Wplata(decimal kwota)
+        public bool Wplata(decimal kwota, bool zapiszHistorie = true)
         {
             bool znaleziono = false;
 
             if (kwota < 0)
             {
                 Console.WriteLine("Kwota nie może być ujemna!");
-                return;
+                return false;
             }
             
             for (int i = 0; i < Nominaly.ListaNominalow.Length; i++)
@@ -98,13 +98,20 @@ namespace KontoNaMonety
                         _iloscWrzuconych++;
                         iloscMonet[i]++;
                         Console.WriteLine($"Wrzucono monetę o nominale: {kwota} PLN. Aktualne saldo: {_saldo} PLN");
-                        historia.Add(new Operacja { Kwota = kwota, Przyjeta = true });
+                        if (zapiszHistorie)
+                        {
+                            historia.Add(new Operacja { Kwota = kwota, Przyjeta = true });
+                        }
+                        return true;
                     } else
                     {
                         _iloscZwroconych++;
                         Console.WriteLine($"Nie można wrzucić więcej monet o tym nominale: {Nominaly.ListaNominalow[i]} PLN");
-                        historia.Add(new Operacja { Kwota = kwota, Przyjeta = false });
-                        return;
+                        if (zapiszHistorie)
+                        {
+                            historia.Add(new Operacja { Kwota = kwota, Przyjeta = false });
+                        }
+                        return false;
                     }
                 }
             }
@@ -112,18 +119,26 @@ namespace KontoNaMonety
             {
                 _iloscZwroconych++;
                 Console.WriteLine($"Nie ma takiej monety!");
+            }
+            if (zapiszHistorie)
+            {
                 historia.Add(new Operacja { Kwota = kwota, Przyjeta = false });
             }
+            return false;
         }
         public void WplataWiele(string input)
         {
             string[] monety = input.Split(',');
+            decimal sumaPrzyjetych = 0;
 
             foreach (string moneta in monety)
             {
                 if (decimal.TryParse(moneta.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, out decimal kwota))
                 {
-                    Wplata(kwota);
+                    if (Wplata(kwota, false))
+                    {
+                        sumaPrzyjetych += kwota;
+                    }
                 } else
                 {
                     _iloscZwroconych++;
@@ -131,6 +146,36 @@ namespace KontoNaMonety
                     return;
                 }
             }
+            if (sumaPrzyjetych > 0)
+            {
+                historia.Add(new Operacja { Kwota = sumaPrzyjetych, Przyjeta = true });
+            }
+        }
+        public decimal ObliczSumeWplat()
+        {
+            decimal suma = 0;
+
+            foreach (Operacja operacja in historia)
+            {
+                if (operacja.Przyjeta == true)
+                {
+                    suma += operacja.Kwota;
+                }
+            }
+            return suma;
+        }
+        public decimal ZnajdzNajwiekszaWplate()
+        {
+            decimal najwieksza = 0;
+
+            foreach (Operacja operacja in historia)
+            {
+                if (operacja.Przyjeta == true && operacja.Kwota > najwieksza)
+                {
+                    najwieksza = operacja.Kwota;
+                }
+            }
+            return najwieksza;
         }
         public bool Wyplac(decimal kwota)
         {
