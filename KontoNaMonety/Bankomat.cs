@@ -4,38 +4,11 @@ using System.Text;
 
 namespace KontoNaMonety
 {
-    internal class Bankomat
+    internal class Bankomat : Automat
     {
-        private int[] iloscMonet;
 
-        public Bankomat()
+        public Bankomat() : base("Bankomat")
         {
-            iloscMonet = new int[Nominaly.ListaNominalow.Length];
-        }
-
-        public void ZaladujMonety(decimal nominal, int ilosc)
-        {
-            bool znalezionoNominal = false;
-
-            if (ilosc <= 0)
-            {
-                Console.WriteLine("Nie można załadować ujemnej ilości monet lub zera!");
-                return;
-            }
-
-            for (int i = 0; i < Nominaly.ListaNominalow.Length; i++)
-            {
-                if (nominal == Nominaly.ListaNominalow[i]) 
-                {
-                    znalezionoNominal = true;
-                    iloscMonet[i] += ilosc;
-                    Console.WriteLine($"Załadowano {ilosc} monet o nominale: {nominal} PLN");
-                }
-            }
-            if (znalezionoNominal == false) 
-            {
-                Console.WriteLine($"Nie ma takiego nominalu: {nominal} PLN");
-            }
         }
 
         public void Wyplac(KontoBankowe konto, decimal kwota)
@@ -83,17 +56,6 @@ namespace KontoNaMonety
                     Console.WriteLine($"Wydano {wydaneMonety[i]} monet o nominale {Nominaly.ListaNominalow[i]} PLN");
                 }
             }
-        }
-        public void WyswietlStanBankomatu()
-        {
-            decimal suma = 0;
-
-            for (int i = 0; i < Nominaly.ListaNominalow.Length; i++) 
-            {
-                suma += Nominaly.ListaNominalow[i] * iloscMonet[i];
-                Console.WriteLine($"Monet o nominale {Nominaly.ListaNominalow[i]} PLN: {iloscMonet[i]}");
-            }
-            Console.WriteLine($"Stan bankomatu: {suma} PLN");
         }
     }
 }

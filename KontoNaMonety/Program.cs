@@ -27,6 +27,7 @@ namespace KontoNaMonety
             KontoBankowe pusteKonto = new KontoBankowe(wlasciciel, 0);
             KontoBankowe drugieKonto = new KontoBankowe("Test", 0);
             Bankomat bankomat = new Bankomat();
+            Wplatomat wplatomat = new Wplatomat();
 
             Console.WriteLine();
 
@@ -69,18 +70,28 @@ namespace KontoNaMonety
             Console.WriteLine("========== ŁADOWANIE BANKOMATU ==========");
             Console.ResetColor();
 
-            bankomat.ZaladujMonety(5, 2);
+            bankomat.ZaladujMonety(5, 1);
+            bankomat.ZaladujMonety(5, 3);
             bankomat.ZaladujMonety(2, 3);
             bankomat.ZaladujMonety(1, 5);
 
             Console.WriteLine();
+
+            // ŁADOWANIE WPŁATOMATU
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("========== ŁADOWANIE WPŁATOMATU ==========");
+            Console.ResetColor();
+
+            wplatomat.ZaladujMonety(5, 1);
+            wplatomat.ZaladujMonety(2, 2);
+            wplatomat.ZaladujMonety(1, 3);
 
             // STAN BANKOMATU
             Console.ForegroundColor = ConsoleColor.Yellow;
             Console.WriteLine("========== STAN BANKOMATU ==========");
             Console.ResetColor();
 
-            bankomat.WyswietlStanBankomatu();
+            bankomat.WyswietlStan();
 
             Console.WriteLine();
 
@@ -140,9 +151,15 @@ namespace KontoNaMonety
             Console.WriteLine("========== KOŃCOWY STAN BANKOMATU ==========");
             Console.ResetColor();
 
-            bankomat.WyswietlStanBankomatu();
+            bankomat.WyswietlStan();
 
             Console.WriteLine();
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("========== KOŃCOWY STAN WPŁATOMATU ==========");
+            Console.ResetColor();
+
+            wplatomat.WyswietlStan();
 
             // KOŃCOWA HISTORIA WPŁAT
             Console.WriteLine("========== KOŃCOWA HISTORIA WPŁAT ==========");
